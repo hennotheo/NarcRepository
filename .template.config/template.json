@@ -1,0 +1,28 @@
+{
+  "author": "Narc Repository",
+  "name": "Async Main Console Application",
+  "description": "A project for creating a command-line application that can run on .NET on Windows, Linux and macOS, and has an async Main method.",
+  "identity": "YourName.ConsoleApp.1.0",
+  "shortName": "consoleasync",
+  "tags": {
+    "language": "C#",
+    "type": "project"
+  },
+  "sourceName": "MyProject",
+  "symbols": {
+    "Framework": {
+      "type": "parameter",
+      "description": "The target framework for the project.",
+      "datatype": "choice",
+      "choices": [
+        {
+          "choice": "netcoreapp2.0"
+        },
+        {
+          "choice": "netcoreapp3.0"
+        }
+      ],
+      "defaultValue": "netcoreapp2.0"
+    }
+  }
+}
