@@ -1,28 +1,90 @@
 {
-  "author": "Narc Repository",
-  "name": "Async Main Console Application",
-  "description": "A project for creating a command-line application that can run on .NET on Windows, Linux and macOS, and has an async Main method.",
-  "identity": "YourName.ConsoleApp.1.0",
-  "shortName": "consoleasync",
+  "$schema": "http://json.schemastore.org/template",
+  "author": "Henno Theo",
+  "classifications": [
+    "C#",
+    ".NET",
+    ".NET 9",
+    "Repository",
+    "PostgreSQL",
+    "Entity Framework Core"
+  ],
+  "name": "Narc PostgreSQL Repository",
+  "identity": "Narc.Repository.PostgreSql.1.0",
+  "groupIdentity": "Narc.Repository.PostgreSql",
+  "shortName": "narcrepo",
+  "description": "Creates a .NET 9 repository project preconfigured for PostgreSQL, Entity Framework Core, DbContext, models and repository interfaces.",
+  "sourceName": "NarcRepository",
+  "preferNameDirectory": true,
+  "defaultName": "NarcRepository",
   "tags": {
     "language": "C#",
     "type": "project"
   },
-  "sourceName": "MyProject",
   "symbols": {
     "Framework": {
       "type": "parameter",
-      "description": "The target framework for the project.",
+      "description": "Target framework.",
       "datatype": "choice",
       "choices": [
         {
-          "choice": "netcoreapp2.0"
+          "choice": "net9.0"
         },
         {
-          "choice": "netcoreapp3.0"
+          "choice": "net8.0"
         }
       ],
-      "defaultValue": "netcoreapp2.0"
+      "defaultValue": "net9.0",
+      "replaces": "net9.0"
+    },
+    "DatabaseContextName": {
+      "type": "parameter",
+      "description": "Entity Framework Core DbContext class name.",
+      "datatype": "text",
+      "defaultValue": "DatabaseContext",
+      "replaces": "DatabaseContext",
+      "fileRename": "DatabaseContext"
+    },
+    "EntityName": {
+      "type": "parameter",
+      "description": "Default sample entity name.",
+      "datatype": "text",
+      "defaultValue": "SampleEntity",
+      "replaces": "SampleEntity",
+      "fileRename": "SampleEntity"
+    },
+    "RepositoryName": {
+      "type": "parameter",
+      "description": "Default repository class name.",
+      "datatype": "text",
+      "defaultValue": "SampleRepo",
+      "replaces": "SampleRepo",
+      "fileRename": "SampleRepo"
+    },
+    "RepositoryInterfaceName": {
+      "type": "parameter",
+      "description": "Default repository interface name.",
+      "datatype": "text",
+      "defaultValue": "ISampleRepository",
+      "replaces": "ISampleRepository",
+      "fileRename": "ISampleRepository"
     }
-  }
+  },
+  "primaryOutputs": [
+    {
+      "path": "NarcRepository.csproj"
+    }
+  ],
+  "postActions": [
+    {
+      "description": "Restore NuGet packages.",
+      "manualInstructions": [
+        {
+          "text": "Run 'dotnet restore' to restore project dependencies."
+        }
+      ],
+      "actionId": "210D431B-A78B-4D2F-B762-4ED3E3EA9025",
+      "continueOnError": true
+    }
+  ]
 }
